@@ -291,10 +291,10 @@ sequence:
                     volume_level: "{{ target_volume }}"
     enabled: true
 
-  # wait that all media devices initiated volume
-  - wait_template: >
-    timeout: "00:00:01"
-    continue_on_timeout: true
+  # Give the media players a moment to apply the new volume.
+  # (The previous empty wait_template could never pass and always ran into
+  # its 1 second timeout; a delay keeps the same timing.)
+  - delay: "00:00:01"
   
   # Set Var for all mobile notify devices
   - variables:
